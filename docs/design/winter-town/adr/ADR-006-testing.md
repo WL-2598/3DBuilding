@@ -1,0 +1,60 @@
+# ADR-006 · Testing: shared validator plus per-asset tests
+
+- **Status:** accepted (binding for E10)
+- **Date:** 2026-12-03
+
+## Context
+
+`tests/structure.mjs` covers E01 only and hard-codes `Moonlight.glb`. E02 has no
+automated test at all. Rooms will be built one at a time, so the test suite has
+to grow per asset and still mean something.
+
+## Decision
+
+1. Keep `tests/structure.mjs` unchanged (E01 backward compatibility).
+2. Add `tests/lib/validate-glb.mjs`: parses a GLB from bytes, indexes the scene
+   graph, and returns structured facts plus hard failures.
+3. Add one test per asset: `tests/e10/room-01-structure.mjs`, etc.
+4. A room test must assert all of:
+   - the GLB exists, parses, and its declared length matches the file,
+   - the scene has exactly one root and it is `E10_PinkTeddyHouse`,
+   - the room node is `Room_01_LivingRoom` and is a direct child,
+   - every required architectural node exists, at its documented path,
+   - the fireplace is its own node with `Masonry/Hearth/Mantel/Firebox/FireElements`,
+   - doors and windows are identifiable and have hinge clips,
+   - furniture is not merged into `Architecture`,
+   - every primitive has a material, every material is used,
+   - no image or buffer uses an external URI,
+   - the bounding box is non-zero, inside the expected room envelope, and
+     actually fills it,
+   - triangle count is inside the budget,
+   - no NaN/Inf vertices, no index pointing past its buffer,
+   - the generator reproduces the file byte-for-byte,
+   - no duplicate node names,
+   - the `Metadata` node declares the envelope and the ownership list.
+5. Also assert the design-level contract that the JSON alone cannot prove:
+   the loft deck must stop at the loft edge (no ceiling over the
+   double-height bay), and all six envelope openings must be present.
+
+## Consequences
+
+- `node tests/e10/room-01-structure.mjs` exits non-zero on any failure and prints
+  a one-line reason per check.
+- The validator is asset-agnostic; Room 2 supplies its own spec object.
+
+## Compliance evidence
+
+Run output (8/8):
+
+```
+PASS  GLB parses and passes shared validation   61 nodes · 69978 tris · 48 materials
+PASS  generator is reproducible byte-for-byte   6416 KB, identical
+PASS  node hierarchy follows ADR-003            9 paths
+PASS  envelope compliance                        x -4.43..4.43 · y -0.10..7.40 · z -3.33..3.33
+PASS  loft deck leaves the front bay open       deck stops at z=0.67 (loft edge 0.55)
+PASS  every opening is realised                 6 openings, 8 clips
+PASS  textures embedded, sized, in budget       12 images, 496 KB
+PASS  no wall, floor or ceiling duplicated      envelope E10-B0 v001, 7 owned elements
+```
+
+and E01 still passes: `node tests/structure.mjs` → all assertions passed.
