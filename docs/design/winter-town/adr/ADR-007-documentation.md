@@ -47,5 +47,6 @@ Rules:
 ## Compliance evidence
 
 `docs/design/winter-town/` exists with the eight files above plus eight ADRs;
-`asset-register.csv` carries 14 assets/references under the 16-column header, and
-a CSV parse verified every row has exactly 16 fields.
+`asset-register.csv` carries 14 assets/references under the 16-column header,
+including measured Room 2 GLB metadata and its SUP-11 inference note. A CSV parse
+verified every row has exactly 16 fields.

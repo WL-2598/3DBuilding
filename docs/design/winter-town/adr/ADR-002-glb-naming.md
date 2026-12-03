@@ -32,6 +32,8 @@ asks for kebab-case names, and the programme will accumulate many assets.
 - Room 1: `e10-pink-teddy-house-room-01-living-room-v001.glb`
 - Generator: `e10/rooms/room-01/room-01-living-room.mjs`
 - `tests/e10/room-01-structure.mjs` asserts the exact file name.
+- Room 2: `e10-pink-teddy-house-room-02-loft-bedroom-v001.glb`
+- Generator: `e10/rooms/room-02/room-02-loft-bedroom.mjs`; test asserts the exact filename.
 - Recorded v001 revision (2026-12-03): the prior branch artifact SHA-256
   `8d230ae642081b13a3cba7c22baddbb3683cad799a1d14d10dbffbeadfb4c795` was
   replaced on the session branch by the corrected south-opening/jamb geometry

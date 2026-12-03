@@ -45,3 +45,5 @@ string into every E10 asset.
   `git diff --quiet -- e02/Northwatch.glb` → unchanged.
 - `node e10/rooms/room-01/room-01-living-room.mjs` imports only
   `shared/generator/index.mjs` and `e10/` files.
+- `node e10/rooms/room-02/room-02-loft-bedroom.mjs` uses the same shared kit,
+  E10 texture base and Room 2 material registration; it does not import `e02/`.

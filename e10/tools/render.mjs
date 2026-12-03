@@ -58,10 +58,49 @@ const camera = new THREE.PerspectiveCamera(45, window.innerWidth/window.innerHei
 window.__render = async (spec) => {
   const g = await loader.parseAsync(bin.buffer, '');
   const root = g.scene;
-  // remove previous
-  for (const c of [...scene.children]) if (c.name === 'MODEL') scene.remove(c);
+  scene.background = new THREE.Color(spec.background ?? 0x0b0a0c);
+  // remove previous model and any render-only context from the last view
+  for (const c of [...scene.children]) {
+    if (c.name === 'MODEL' || c.name === 'PREVIEW_CONTEXT') scene.remove(c);
+  }
   root.name = 'MODEL';
   scene.add(root);
+  // Optional context is render-only. Room 2 deliberately does not duplicate
+  // Room 1's loft deck, but its screenshots can show this neutral contact plane.
+  if (spec.previewGround || spec.previewNorthWall) {
+    const context = new THREE.Group();
+    context.name = 'PREVIEW_CONTEXT';
+    if (spec.previewGround) {
+      const groundSpec = spec.previewGround;
+      const ground = new THREE.Mesh(
+        new THREE.PlaneGeometry(groundSpec.width, groundSpec.depth),
+        new THREE.MeshStandardMaterial({
+          color: groundSpec.color ?? '#72583f',
+          roughness: groundSpec.roughness ?? 0.92,
+          metalness: 0.0,
+          side: THREE.DoubleSide,
+        }),
+      );
+      ground.rotation.x = -Math.PI / 2;
+      ground.position.set(groundSpec.centerX ?? 0, groundSpec.y, groundSpec.centerZ ?? 0);
+      context.add(ground);
+    }
+    if (spec.previewNorthWall) {
+      const wallSpec = spec.previewNorthWall;
+      const geometry = new THREE.BufferGeometry();
+      geometry.setAttribute('position', new THREE.Float32BufferAttribute(wallSpec.points.flat(), 3));
+      geometry.setIndex([0, 1, 2, 0, 2, 3, 0, 3, 4]);
+      geometry.computeVertexNormals();
+      const wall = new THREE.Mesh(geometry, new THREE.MeshStandardMaterial({
+        color: wallSpec.color ?? '#8c6849',
+        roughness: wallSpec.roughness ?? 0.92,
+        metalness: 0.0,
+        side: THREE.DoubleSide,
+      }));
+      context.add(wall);
+    }
+    scene.add(context);
+  }
   // Review renders show the joinery closed; the hinge clips stay in the GLB for
   // the interactive viewer. Doors and window leaves are reset to identity.
   if (spec.closedWindows) {

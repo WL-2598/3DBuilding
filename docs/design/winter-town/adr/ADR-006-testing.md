@@ -15,7 +15,7 @@ to grow per asset and still mean something.
 2. Add `tests/lib/validate-glb.mjs`: parses a GLB from bytes, indexes the scene
    graph, and returns structured facts plus hard failures.
 3. Add one test per asset: `tests/e10/room-01-structure.mjs`, etc.
-4. A room test must assert all of:
+4. The Room 1 profile asserts:
    - the GLB exists, parses, and its declared length matches the file,
    - the scene has exactly one root and it is `E10_PinkTeddyHouse`,
    - the room node is `Room_01_LivingRoom` and is a direct child,
@@ -32,7 +32,7 @@ to grow per asset and still mean something.
    - the generator reproduces the file byte-for-byte,
    - no duplicate node names,
    - the `Metadata` node declares the envelope and the ownership list.
-5. Also assert the design-level contract that the JSON alone cannot prove:
+5. The Room 1 test also asserts the design-level contract that the JSON alone cannot prove:
    the loft deck must stop at the loft edge (no ceiling over the
    double-height bay), and all six envelope openings must be present.
 
@@ -61,3 +61,19 @@ PASS  no wall, floor or ceiling is duplicated                      envelope E10-
 The south-wall check exercises the exact opening-edge decomposition that
 prevents the S1 slits. E01 still passes: `node tests/structure.mjs` → all
 assertions passed; the E02 rebuild remains byte-identical.
+
+Room 2 selects the shared validator's `pinkTeddy` feature only; it does not
+require Room 1's fireplace or opening nodes. Its test additionally enforces the
+E10-B0 loft bounds/roof clearance, no duplicate floor/walls/deck/stair/openings,
+semantic furniture paths, SUP-11 provenance and byte-identical generation.
+Run output (7/7, 2026-12-03):
+
+```
+PASS  measured E10-B0 loft anchors and SUP-11 classification    loft floor 2.86 · ridge 7.4 · SUP-11 visually inferred
+PASS  GLB parses and passes shared validation                   18 nodes · 10708 tris · 25 materials
+PASS  generator is reproducible byte-for-byte                   912 KB, identical
+PASS  semantic hierarchy follows ADR-003                        9 paths
+PASS  all geometry stays in the loft and beneath the B0 roof    x -4.12…4.12 · y 2.86…7.33 · z -3.02…0.55
+PASS  no Room 1 shell, stair or unlisted opening is duplicated  one loft-only asset · SUP-11 supplemental furniture, no shell/opening duplication
+PASS  asset and image data are embedded and within budget       5 images · 90 KB embedded
+```

@@ -18,8 +18,10 @@ No Blender, no PIL, no numpy, no system browser.
 ```bash
 npm ci
 bash  e10/tools/make-textures.sh                       # e10/textures/*  (~50 s)
-node  e10/rooms/room-01/room-01-living-room.mjs        # e10/assets/*.glb
+node  e10/rooms/room-01/room-01-living-room.mjs        # Room 1 GLB
 node  tests/e10/room-01-structure.mjs                  # 9 checks
+node  e10/rooms/room-02/room-02-loft-bedroom.mjs       # Room 2 GLB
+node  tests/e10/room-02-structure.mjs                  # 7 checks
 node  e02/build.mjs                                    # E02 regression
 node  tests/structure.mjs                              # E01 regression
 ```
@@ -34,23 +36,31 @@ cd -   # back to the repo
 LD_LIBRARY_PATH=/tmp/al2023/lib \
   node e10/tools/render.mjs e10/assets/e10-pink-teddy-house-room-01-living-room-v001.glb \
        e10/results --views=overview,fireplace,kitchen,dining,south,cutaway --size=1280x800
+LD_LIBRARY_PATH=/tmp/al2023/lib \
+  node e10/tools/render.mjs e10/assets/e10-pink-teddy-house-room-02-loft-bedroom-v001.glb \
+       e10/results --views=loft-overview,loft-reading --size=1280x800
 ```
 
 `render.mjs` serves the page from a throwaway local HTTP server, loads the GLB
-into three.js, renders with the physical lights defined in `e10/tools/views.json`
-and writes one PNG per view. The lights are a **preview rig**; they are not baked
-into the asset, so the GLB stays engine-agnostic. Only `Lighting` emissive
-accents live in the file.
+into three.js, renders with the lights defined in `e10/tools/views.json` and
+writes one PNG per view. The lights are a **preview rig**; they are not baked
+into the asset, so the GLB stays engine-agnostic. For Room 2 only, the preview
+also adds a render-only deck plane and north gable for context; neither is part
+of the GLB, since Room 1 owns the floor, walls and loft deck. Only `Lighting`
+emissive accents live in the asset.
 
 ## Reproducibility
 
 - `make-textures.sh` is deterministic: seeded plasma noise plus arithmetic RNG,
   no timestamps, no network.
-- Generators use a fixed LCG seed (`20261203` for Room 1).
-- `tests/e10/room-01-structure.mjs` rebuilds the GLB and compares bytes, so any
-  non-determinism fails the build.
+- Generators use a fixed LCG seed (`20261203` for Rooms 1 and 2).
+- Both per-room tests rebuild their GLB and compare bytes, so non-determinism
+  fails the build.
 
-Measured 2026-12-03: Room 1 GLB rebuilds byte-identically (6,571,264 bytes; SHA-256 `d67a76745f493c308f165bce94ddae583e184691de72e44efa939c04f91b3a32`).
+Measured 2026-12-03: Room 1 rebuilds byte-identically (6,571,264 bytes; SHA-256
+`d67a76745f493c308f165bce94ddae583e184691de72e44efa939c04f91b3a32`). Room 2
+rebuilds byte-identically (933,480 bytes; SHA-256
+`c301dcad20e50f6392bde3295035389f63dc917911a3db55a34a9bcef43ca9da`).
 
 ## Known limits and deviations
 

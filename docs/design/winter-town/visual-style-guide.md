@@ -55,6 +55,9 @@ look like it belongs to the same book.
 
 ## Reference images
 
-`e10/reference/E10_A1-approved-main-visual.png` (style) and
-`e10/reference/I03_粉色小熊壁炉客厅.webp` (Room 1). They are documentation, not
-texture sources.
+`e10/reference/E10_A1-approved-main-visual.png` (style),
+`e10/reference/I03_粉色小熊壁炉客厅.webp` (Room 1) and
+`e10/reference/I01_双层阁楼卧室剖面_粉色玩偶.webp` (Room 2 style/proportion
+reference). They are documentation, not texture sources; Room 2's furniture
+placement follows the user-confirmed loft brief rather than I01's lower-floor
+bed placement.

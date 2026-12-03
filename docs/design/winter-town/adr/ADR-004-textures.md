@@ -41,5 +41,7 @@ other; it also hard-codes one house's artwork into its geometry.
 | small props | `atlas.png` 512² (atlas cells, see `atlasMaterial`) |
 | window view | `night-window.jpg` 512² — bounded card in each opening |
 
-The reference image `e10/reference/I03_粉色小熊壁炉客厅.webp` is kept as
-documentation only. It is not embedded and not projected.
+Room 2 reuses `walnut-color.jpg`, `walnut-normal.jpg`, `knit-cream.jpg`,
+`cloth-plaid.jpg` and `rug-shag.jpg`; the bear and small props use flat PBR
+colors. Neither I01 nor I03 is embedded or projected: both are documentation
+and modeling references only.

@@ -24,8 +24,8 @@ every input.
 
 | Input | Status |
 | --- | --- |
-| 20 original reference images (3 overview, 11 exteriors, 6 interiors) | 3 of 20 supplied to the project so far; the two E10 files present in this workspace are `E10_A1` (exterior main visual) and `I03` (living room) |
-| `I01` loft bedroom | **not supplied** — Room 2 is blocked |
+| 20 original reference images (3 overview, 11 exteriors, 6 interiors) | 4 of 20 supplied to the project so far; E10 references in this workspace are `E10_A1`, `I03` and the newly supplied `I01` |
+| `I01` loft bedroom | supplied at `e10/reference/I01_双层阁楼卧室剖面_粉色玩偶.webp`; used as Room 2 style/proportion reference |
 | Gemini A2–A7 multi-view sheets | image files are not in the workspace; user supplied verified textual summaries on 2026-12-03, so the A2–A7 audit is text-only (no direct pixel inspection) |
 | technical drawings / section drawings | **not supplied** |
 | standalone prop images | **not supplied** |
@@ -38,8 +38,16 @@ loft opening, and the cross-gable/valley junction lack metric dimensions, so no
 unverified cutouts or roof geometry were fabricated. Missing items and these
 follow-up inputs are recorded in `asset-register.csv` and `architecture.md`.
 
+For Room 2, the user's placement instruction takes precedence over the lower-
+floor bed shown in I01's cutaway: the carved bed, pink teddy, left reading nook,
+bookcases and desk are all built on the loft. Their dimensions/positions are
+visual-proportion estimates logged as supplementary design `SUP-11`, separate
+from the measured E10-B0 envelope. The loft shell/opening schedule remains
+unchanged.
+
 ## Scope of this round
 
-- in: E10-B0 envelope, Room 1 (living room), its tests, documentation, preview
-- out: Room 2, exterior, courtyard, assembly, any other house, any
+- in: E10-B0 envelope, Room 1 (living room), Room 2 (loft bedroom), their tests,
+  documentation and previews
+- out: exterior, courtyard, assembly, any other house, any
   `her-little-festival` integration

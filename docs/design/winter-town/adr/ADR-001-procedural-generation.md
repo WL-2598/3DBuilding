@@ -32,6 +32,8 @@ Blender).
 - Review can always rebuild byte-identically, so a binary diff is meaningful.
 - Room 1 records generator
   `E10 Pink Teddy House · room-01-living-room v001 · shared-generator v001`.
+- Room 2 records generator
+  `E10 Pink Teddy House · room-02-loft-bedroom v001 · shared-generator v001`.
 
 ## Compliance evidence
 
@@ -41,4 +43,6 @@ Blender).
 | final GLB | `e10/assets/e10-pink-teddy-house-room-01-living-room-v001.glb` |
 | deterministic build command | `node e10/rooms/room-01/room-01-living-room.mjs` |
 | generator version recorded | GLB `asset.generator`, `Metadata` node extras, register |
-| byte-identical rebuild | `tests/e10/room-01-structure.mjs` check 2 |
+| byte-identical rebuild | `tests/e10/room-01-structure.mjs` and `tests/e10/room-02-structure.mjs` |
+| Room 2 source / GLB | `e10/rooms/room-02/room-02-loft-bedroom.mjs` / `e10/assets/e10-pink-teddy-house-room-02-loft-bedroom-v001.glb` |
+| Room 2 generator record | `E10 Pink Teddy House · room-02-loft-bedroom v001 · shared-generator v001` |

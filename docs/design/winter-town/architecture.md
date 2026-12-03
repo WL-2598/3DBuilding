@@ -67,7 +67,7 @@ inferred beyond those descriptions.
 | A4 · west/chimney side | The west wall is currently solid; A4 describes a ground-floor double four-pane window, flower box and sconce. Its opening position and dimensions are not supplied. The visible porch side, stone piers, timber posts and entry step belong to the exterior asset. | Window recorded as SUP-07. No guessed cutout; this is an outstanding dimensional input for a later envelope/exterior revision. A4's chimney remains on the west side, matching the fireplace wall; porch geometry is left to the exterior asset. |
 | A5 · east/opposite side | B0's E1 is the existing dining-side opening. A5 specifies four panes, so its pane count was reduced from eight to four while retaining the two-leaf casement from I03 (A5 does not state sash count). A5 also describes an east-side loft window, but gives no opening dimensions or cross-gable coordinates. | E1's four-pane correction is applied. The loft opening is recorded as SUP-08 and is not guessed into the wall. No side porch is added. |
 | A2–A6 · roof/snow | B0 has a primary ridge at `y=7.40`, eaves at `y=4.90`, and the existing asymmetric west/east roof slopes. A2/A3/A6 descriptions do not give different numeric heights or pitches. They require a cross-gable, valley lines, rounded snow/ice junctions, chimney penetration and the porch-roof projection at the south edge; Room 1 does not own the exterior roof or snow. | Keep the primary datum and slopes. Record the un-dimensioned junction for the exterior asset as SUP-09; no snow/roof geometry is added to Room 1. |
-| A7 · section | The fireplace zone is west; Room 1's masonry breast continues from the living-room base up to the `y=7.40` ridge datum. The future exterior chimney must align vertically with this west-side fireplace. The stair footprint is `x=3.34…4.12`, the eastmost ground-floor strip; its run is `z=-0.62…-2.86`, leading into the deck opening. | Alignment is recorded as SUP-10. Stair position already matches; loft furniture/layout remains Room 2 and was not built. |
+| A7 · section | The fireplace zone is west; Room 1's masonry breast continues from the living-room base up to the `y=7.40` ridge datum. The future exterior chimney must align vertically with this west-side fireplace. The stair footprint is `x=3.34…4.12`, the eastmost ground-floor strip; its run is `z=-0.62…-2.86`, leading into the deck opening. | Alignment is recorded as SUP-10. Room 2 furniture uses the separate I01 proportion supplement below; no loft opening or shell dimensions were inferred. |
 
 The only data-supported geometry change from this audit is E1's total pane count.
 A4's west opening and the A3/A5 upper openings need actual dimensions before
@@ -109,6 +109,40 @@ shared element exactly one owner:
 `E10_B0.ownership` is the machine-readable copy; Room 1's `Metadata` node embeds
 its own list, and the test fails if `Floor`, `Walls`, `Ceiling`, `Beams` or
 `StructuralColumns` appears more than once inside the room.
+
+## Room 2 v001 · SUP-11 visual furniture supplement
+
+The user supplied `e10/reference/I01_双层阁楼卧室剖面_粉色玩偶.webp` and
+explicitly authorized visually inferred furniture proportions because no metric
+prop schedule exists. Every Room 2 prop size and placement below is therefore a
+**supplementary design estimate**, not measured E10-B0 geometry. The user also
+confirmed that the carved bed, pink teddy, left reading nook, bookcases and desk
+all belong on the loft; the lower-floor bed shown in I01 is not used as the Room
+2 placement.
+
+The shell remains anchored only to E10-B0: deck soffit `y=2.62`, loft floor /
+deck top `y=2.86`, eaves `y=4.90`, ridge `x=-0.10, y=7.40`, loft bounds
+`x=-4.12…4.12, z=-3.02…0.55`, and the existing east stair strip
+`x=3.34…4.12`. No Room 2 wall, floor, deck, stair or new opening is generated.
+The west-side reading seat is a built-in bay-like bench; no unlisted glazing or
+wall aperture is represented.
+
+| SUP-11 element | Visually inferred size / placement (metres) | Notes |
+| --- | --- | --- |
+| Carved bed | footprint `1.92 × 2.15`, headboard about `1.48` high; centre `x=0.15, z=-1.62` | headboard north, low footboard south |
+| Pink teddy | seated about `0.91` high; seat anchor `x=0.68, z=-0.84` | placed on the loft bed; independent `PinkTeddy` node |
+| West reading nook | footprint `1.08 × 1.56`, about `1.08` high; centre `x=-3.58, z=-0.74` | west/left built-in seat, cushions and reading light |
+| Bookcases (2) | each `0.96 W × 0.34 D × 1.86 H`; centres `(-2.30,-2.82)` and `(1.78,-2.82)` | open timber shelving at north end |
+| Writing desk | top `0.82 × 1.30`, about `0.85` high; centre `(2.62,-1.25)` | chair centre `(1.72,-1.25)`, estimated footprint `0.54 × 0.52`, height about `1.05` |
+| Patchwork rug | `3.55 × 2.62`; centre `(0.15,-1.45)` | dressing only; no floor geometry |
+| Travel chests | west `0.76 × 0.48 × 0.46`; east scaled to about `0.62 × 0.39 × 0.38` | supplementary storage props |
+| Roof lining finish | set back `0.10` from `B.roofY(x)`, board thickness `0.06`; rafters about `0.13` wide at `0.92` spacing | the roof profile and extents remain exactly the B0 planes |
+
+Small joinery, upholstery, bedding, books and lamp dimensions are proportioned
+from the same I01 visual supplement. The machine-readable copy is embedded in
+Room 2's `Metadata.supplementaryDesign`; the asset register also identifies
+SUP-11 as inferred rather than measured. These estimates do not change the
+E10-B0 opening table, wall lines, floor levels, stair or outer roof.
 
 ## Supplementary design
 

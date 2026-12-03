@@ -86,6 +86,7 @@ export function pathOf(json, parent, index) {
  * @param {string} spec.roomName       e.g. "Room_01_LivingRoom"
  * @param {string[]} spec.requiredNodes
  * @param {string[]} spec.furnitureNodes   must NOT be children of Architecture
+ * @param {string[]} [spec.features] E10 feature contracts; defaults to the Room 1 checks
  * @param {number} spec.maxTriangles
  * @param {[number,number,number]} spec.minSize  metres
  * @param {[number,number,number]} spec.maxSize
@@ -97,6 +98,9 @@ export function validateRoomGlb(file, spec) {
   const fail = [];
   const info = {};
   const { byName, parent } = indexNodes(json);
+  // Room 1 remains the default profile; other rooms declare only the feature
+  // contracts they actually own (for example, Room 2 has no fireplace or doors).
+  const features = new Set(spec.features ?? ['fireplace', 'openings', 'pinkTeddy']);
 
   // --- file + structure --------------------------------------------------
   info.fileName = path.basename(file);
@@ -137,21 +141,23 @@ export function validateRoomGlb(file, spec) {
     }
   }
 
-  // --- fireplace is its own object --------------------------------------
-  const fireplace = byName.get('Fireplace')?.[0];
-  if (fireplace === undefined) fail.push('the fireplace must be its own node');
-  else {
-    for (const part of ['Masonry', 'Hearth', 'Mantel', 'Firebox', 'FireElements']) {
-      if (!byName.get(part)) fail.push(`fireplace part ${part} missing`);
+  // --- opt-in feature contracts -----------------------------------------
+  if (features.has('fireplace')) {
+    const fireplace = byName.get('Fireplace')?.[0];
+    if (fireplace === undefined) fail.push('the fireplace must be its own node');
+    else {
+      for (const part of ['Masonry', 'Hearth', 'Mantel', 'Firebox', 'FireElements']) {
+        if (!byName.get(part)) fail.push(`fireplace part ${part} missing`);
+      }
     }
   }
-
-  // --- doors and windows are identifiable --------------------------------
-  if (!byName.get('Door')) fail.push('no Door grouping node');
-  if (!byName.get('Windows')) fail.push('no Windows grouping node');
-  if (!byName.get('WindowFrames')) fail.push('no WindowFrames grouping node');
-  const leaves = [...byName.keys()].filter((k) => k.startsWith('WindowLeaf_'));
-  if (leaves.length < 3) fail.push(`expected several hinged window leaves, found ${leaves.length}`);
+  if (features.has('openings')) {
+    if (!byName.get('Door')) fail.push('no Door grouping node');
+    if (!byName.get('Windows')) fail.push('no Windows grouping node');
+    if (!byName.get('WindowFrames')) fail.push('no WindowFrames grouping node');
+    const leaves = [...byName.keys()].filter((k) => k.startsWith('WindowLeaf_'));
+    if (leaves.length < 3) fail.push(`expected several hinged window leaves, found ${leaves.length}`);
+  }
 
   // --- furniture not merged into the shell ------------------------------
   const archIdx = byName.get('Architecture')?.[0];
@@ -172,8 +178,10 @@ export function validateRoomGlb(file, spec) {
       if (underArch) fail.push(`furniture ${n} is merged into Architecture`);
     }
   }
-  const teddy = byName.get('PinkTeddy')?.[0];
-  if (teddy === undefined) fail.push('Pink Teddy must be an independent object');
+  if (features.has('pinkTeddy')) {
+    const teddy = byName.get('PinkTeddy')?.[0];
+    if (teddy === undefined) fail.push('Pink Teddy must be an independent object');
+  }
 
   // --- materials --------------------------------------------------------
   info.materialCount = json.materials?.length ?? 0;

@@ -20,6 +20,22 @@ test's spec object.
 Room 1 vertices: ≈ 150 k (unwelded; welding halves this but tears hard edges, so
 it is off — see `production-pipeline.md`).
 
+### Room 2 v001 actual
+
+| Metric | Budget | Room 2 actual | Headroom |
+| --- | --- | --- | --- |
+| triangles | 260,000 | 10,708 | 96 % |
+| nodes | 150 | 18 | 88 % |
+| materials | 60 | 25 | 58 % |
+| embedded images | 16 | 5 | 69 % |
+| texture bytes | 3 MB | 91,664 bytes (≈ 90 KB) | 97 % |
+| single texture edge | 1024 px | 1024 px | at limit by design |
+| GLB file size | 10 MB | 933,480 bytes (0.93 MB) | 91 % |
+| draw-call primitives | 120 | 12 meshes / 60 primitives | 50 % |
+
+Room 2's furniture proportions are I01-derived supplementary estimates (`SUP-11`);
+these counts and file sizes are measured from the generated GLB.
+
 ## House assembly budget (target, to be re-measured at assembly)
 
 | Metric | Target |
@@ -37,6 +53,7 @@ it is off — see `production-pipeline.md`).
 | E01 `Moonlight.glb` | 185,152 | 453 | 49 | 19.2 MB | flat node list, 453 nodes is the anti-pattern ADR-003 rejects |
 | E02 `e02/Northwatch.glb` | 281,991 | 59 | 25 | 48.0 MB | batched assemblies, no room-level cutaway |
 | E10 Room 1 | 69,990 | 61 | 48 | 6.57 MB (6.27 MiB) | semantic groups, per-room budget |
+| E10 Room 2 | 10,708 | 18 | 25 | 0.93 MB | loft-only geometry; SUP-11 prop dimensions are inferred from I01 |
 
 ## Why the budgets are set where they are
 

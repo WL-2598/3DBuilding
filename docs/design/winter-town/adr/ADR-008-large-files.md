@@ -29,10 +29,10 @@ grow, and a 48 MB binary in normal Git makes every clone slow forever.
 | `apt-get install git-lfs` | package not available in this sandbox |
 | LFS quota | cannot be queried without the client |
 | Room 1 GLB size | 6,571,264 bytes (6.57 MB / 6.27 MiB) — **under** the 10 MB line |
+| Room 2 GLB size | 933,480 bytes (0.93 MB / 0.89 MiB) — **under** the 10 MB line |
 
-So nothing is blocked for Room 1: it is below the threshold, and it does not need
-LFS to be committed. The attribute is in place for the first asset that crosses
-10 MB.
+Neither room crosses the 10 MB threshold. Room 2 remains local and unpublished;
+the attribute is in place for the first asset that crosses 10 MB.
 
 **Storage block for the future:** the first E10 asset over 10 MB cannot be
 committed from this sandbox in an LFS-clean way, because the LFS client and quota

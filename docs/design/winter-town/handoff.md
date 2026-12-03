@@ -21,9 +21,9 @@ Date: 2026-12-03 · Session branch: `arena/5fe16058-3dbuilding`
   Its commit ID is reported in the completion message after creation; it is
   **local-only and unpublished**. The committed documentation deliberately
   records the checkpoint state rather than embedding its own commit hash.
-- No force push, history rewrite, PR, or main-branch update is permitted. The
-  publication freeze remains active for Room 2, exterior, courtyard and
-  assembly until the project lead explicitly approves release.
+- No force push, history rewrite, PR, push, or main-branch update is permitted.
+  The publication freeze remains active for all assets until the project lead
+  explicitly approves release; building Room 2 does not authorize publication.
 
 ## Verification at the Room 1 checkpoint
 
@@ -37,3 +37,24 @@ Date: 2026-12-03 · Session branch: `arena/5fe16058-3dbuilding`
 The remote branch must not be described as containing the corrected Room 1
 GLB. The local checkpoint is corrected and tested; it is not a publication or
 release sign-off.
+
+## Room 2 local handoff · 2026-12-03
+
+- Built `e10/assets/e10-pink-teddy-house-room-02-loft-bedroom-v001.glb`
+  (933,480 bytes; SHA-256
+  `c301dcad20e50f6392bde3295035389f63dc917911a3db55a34a9bcef43ca9da`).
+- Room 2 structure test: 7/7; deterministic rebuild confirmed.
+- Room 1 regression: 9/9. E01 regression: passed. E02 rebuild: byte-identical.
+- Preview files are `e10/results/e10-pink-teddy-house-room-02-loft-bedroom-v001-loft-overview.png`
+  and `e10/results/e10-pink-teddy-house-room-02-loft-reading.png`. The temporary
+  render context (deck plane and north gable) is not included in the GLB; Room 1
+  retains shell ownership.
+- Furniture dimensions/positions are I01 visual-proportion estimates recorded
+  as SUP-11, distinct from measured E10-B0 levels and openings. No new opening,
+  floor, wall, deck or stair was added.
+- Room 2 v001 is recorded as a local-only checkpoint commit; its SHA is reported
+  in the completion message. Tests passed; the asset is unpublished. No push or
+  PR was made. The local origin tracking ref remains at `03592e6` (the old,
+  superseded pre-correction Room 1 artifact); `main` remains at `9c26fcb`.
+- Exterior, courtyard and assembly were not started; wait for the project lead's
+  next instruction before starting exterior.

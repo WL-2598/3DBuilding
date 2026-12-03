@@ -38,7 +38,7 @@ Rules:
 ## Consequences
 
 - A viewer can hide `Walls` for a cutaway, toggle `Lighting` and pick the teddy.
-- Room 2 reuses the same spine (`Room_02_LoftBedroom`).
+- Room 2 reuses the same spine (`Room_02_LoftBedroom`) with `Architecture/RoofLining/RoofRafters`, `Furniture/Bed`, `Furniture/BayWindowReadingCorner`, `Furniture/Bookcases`, `Furniture/WritingDesk`, `Decorations/PinkTeddy`, `Lighting` and `Metadata`. Room 2 does not include Room 1's floor, walls, deck, openings or stair.
 
 ## Compliance evidence
 

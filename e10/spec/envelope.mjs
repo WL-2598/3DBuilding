@@ -116,7 +116,7 @@ export const E10_B0 = {
       name: 'Loft bedroom, upper floor',
       level: 'loft',
       bounds: { minX: -4.12, maxX: 4.12, minZ: -3.02, maxZ: 0.55, floorY: 2.86 },
-      reference: 'I01 (awaiting upload)',
+      reference: 'e10/reference/I01_双层阁楼卧室剖面_粉色玩偶.webp',
     },
   },
 
