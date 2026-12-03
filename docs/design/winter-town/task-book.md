@@ -24,15 +24,19 @@ every input.
 
 | Input | Status |
 | --- | --- |
-| 20 original reference images (3 overview, 11 exteriors, 6 interiors) | only 3 supplied so far: `E10_A1` (exterior main visual), `I03` (living room), both now in `e10/reference/` |
+| 20 original reference images (3 overview, 11 exteriors, 6 interiors) | 3 of 20 supplied to the project so far; the two E10 files present in this workspace are `E10_A1` (exterior main visual) and `I03` (living room) |
 | `I01` loft bedroom | **not supplied** — Room 2 is blocked |
-| Gemini A2–A7 multi-view sheets | **not supplied**, not in the starter pack |
+| Gemini A2–A7 multi-view sheets | image files are not in the workspace; user supplied verified textual summaries on 2026-12-03, so the A2–A7 audit is text-only (no direct pixel inspection) |
 | technical drawings / section drawings | **not supplied** |
 | standalone prop images | **not supplied** |
 
 None of these are "Gemini technical drawings" by default; the starter pack
-contains the 20 rendered reference images only. Missing items are listed as
-external dependencies in `asset-register.csv`.
+contains the 20 rendered reference images only. A2–A7 are documented here only
+from the user-verified descriptions; A3's rear openings are explicitly marked as
+Gemini-inferred supplementary design, not A1 facts. A4's west opening, A5's east
+loft opening, and the cross-gable/valley junction lack metric dimensions, so no
+unverified cutouts or roof geometry were fabricated. Missing items and these
+follow-up inputs are recorded in `asset-register.csv` and `architecture.md`.
 
 ## Scope of this round
 

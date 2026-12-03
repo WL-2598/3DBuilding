@@ -50,7 +50,43 @@ spec returns the underside height anywhere.
 | S3 right single 4-pane | south | x +2.05 | 0.95 × 1.25 | 1.00 | flat |
 | S4 upper gable 4-pane | south | x −0.10 | 1.25 × 1.30 | 4.35 | flat |
 | N1 kitchen 4-pane | north | x +0.35 | 1.10 × 0.95 | 1.28 | flat |
-| E1 dining double casement | east | z +1.95 | 1.85 × 1.85 | 0.85 | flat |
+| E1 dining four-pane double casement | east | z +1.95 | 1.85 × 1.85 | 0.85 | flat |
+
+## A2–A7 cross-check (2026-12-03)
+
+The user reports that A2–A7 are six 1:1 square images, with no people, text or
+watermarks, and in the A1-locked style. Their image binaries are not present in
+this workspace. This audit uses only the user-verified descriptions supplied in
+chat; it is not a direct pixel review, and no dimensions or positions have been
+inferred beyond those descriptions.
+
+| View | Compare with E10-B0 / Room 1 | Decision |
+| --- | --- | --- |
+| A2 · south/front | S1 arched door, S2 left double four-pane, S3 right single four-pane and S4 upper four-pane match the described front. Courtyard props remain owned by the later courtyard asset. | No opening or level changes. The main ridge datum remains `y=7.40`; A2 supplies no competing numeric height. |
+| A3 · north/rear | B0 has N1, the I03 kitchen window. A3's two symmetric ground-floor windows and centred loft window are explicitly identified as Gemini inference, not A1 facts. The chimney appearing at image-right in the rear view is consistent with the west-side chimney when viewed from behind. | Openings recorded as SUP-06; no extra north holes cut in v001. No world-space chimney change. |
+| A4 · west/chimney side | The west wall is currently solid; A4 describes a ground-floor double four-pane window, flower box and sconce. Its opening position and dimensions are not supplied. The visible porch side, stone piers, timber posts and entry step belong to the exterior asset. | Window recorded as SUP-07. No guessed cutout; this is an outstanding dimensional input for a later envelope/exterior revision. A4's chimney remains on the west side, matching the fireplace wall; porch geometry is left to the exterior asset. |
+| A5 · east/opposite side | B0's E1 is the existing dining-side opening. A5 specifies four panes, so its pane count was reduced from eight to four while retaining the two-leaf casement from I03 (A5 does not state sash count). A5 also describes an east-side loft window, but gives no opening dimensions or cross-gable coordinates. | E1's four-pane correction is applied. The loft opening is recorded as SUP-08 and is not guessed into the wall. No side porch is added. |
+| A2–A6 · roof/snow | B0 has a primary ridge at `y=7.40`, eaves at `y=4.90`, and the existing asymmetric west/east roof slopes. A2/A3/A6 descriptions do not give different numeric heights or pitches. They require a cross-gable, valley lines, rounded snow/ice junctions, chimney penetration and the porch-roof projection at the south edge; Room 1 does not own the exterior roof or snow. | Keep the primary datum and slopes. Record the un-dimensioned junction for the exterior asset as SUP-09; no snow/roof geometry is added to Room 1. |
+| A7 · section | The fireplace zone is west; Room 1's masonry breast continues from the living-room base up to the `y=7.40` ridge datum. The future exterior chimney must align vertically with this west-side fireplace. The stair footprint is `x=3.34…4.12`, the eastmost ground-floor strip; its run is `z=-0.62…-2.86`, leading into the deck opening. | Alignment is recorded as SUP-10. Stair position already matches; loft furniture/layout remains Room 2 and was not built. |
+
+The only data-supported geometry change from this audit is E1's total pane count.
+A4's west opening and the A3/A5 upper openings need actual dimensions before
+cutting additional holes; the cross-gable/valley needs an exterior roof layout.
+Those remain visible follow-up inputs rather than silently invented geometry.
+
+### Room 1 v001 correction record
+
+- The south-wall panel generator now splits at the exact horizontal edges of
+  each opening. Previously, any 0.5 m panel that merely overlapped an opening
+  was removed in full, leaving narrow dark gaps beside S1; the split is now
+  exact and is covered by the Room 1 regression test.
+- The S1 jamb lining is centred on the wall centre from `openingSpan()` and
+  spans the full 0.28 m reveal. The walnut casing now laps the room-facing wall
+  plane (`z=3.02`) and projects into the room, rather than sitting outside.
+- The final south preview is
+  `e10/results/e10-pink-teddy-house-room-01-living-room-v001-south.png`.
+- E1's four-pane update is tracked in the envelope and asset register. The
+  previous/current GLB hashes are recorded in ADR-002 and the register.
 
 ## Ownership — the anti-duplication contract
 

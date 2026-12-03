@@ -7,6 +7,8 @@ import path from 'node:path';
 import { execFileSync } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
 import { validateRoomGlb, parseGlb, indexNodes, pathOf } from '../lib/validate-glb.mjs';
+import { E10_B0 } from '../../e10/spec/envelope.mjs';
+import { columnsOf } from '../../e10/rooms/room-01/architecture.mjs';
 
 const here = path.dirname(fileURLToPath(import.meta.url));
 const repo = path.resolve(here, '../..');
@@ -26,6 +28,40 @@ function check(name, fn) {
 function assert(cond, message) {
   if (!cond) throw new Error(message);
 }
+
+check('south cutout, A5 pane count and A7 fireplace/stair anchors', () => {
+  const door = E10_B0.openings.find((o) => o.id === 'S1');
+  const span = E10_B0.openingSpan(door).a;
+  const panels = columnsOf(
+    E10_B0.exterior.minX,
+    E10_B0.exterior.maxX,
+    0.5,
+    () => E10_B0.levels.eaveY,
+    [{ a0: span[0], a1: span[1], y0: door.sill, y1: door.sill + door.height }],
+  );
+  const leftEdge = panels.some((p) => Math.abs(p.a1 - span[0]) < 1e-6 && p.y0 === 0 && p.y1 === E10_B0.levels.eaveY);
+  const rightEdge = panels.some((p) => Math.abs(p.a0 - span[1]) < 1e-6 && p.y0 === 0 && p.y1 === E10_B0.levels.eaveY);
+  assert(leftEdge && rightEdge, 'full-height side panels must meet the exact door opening edges');
+  assert(!panels.some((p) => p.a0 < span[1] && p.a1 > span[0] && p.y0 < door.sill + door.height && p.y1 > door.sill),
+    'wall geometry overlaps the front-door cutout');
+  const east = E10_B0.openings.find((o) => o.id === 'E1');
+  assert(east.panes === 4, `A5 requires four east-window panes; got ${east.panes}`);
+
+  const parsed = parseGlb(glb);
+  const { json } = parsed;
+  const { byName } = indexNodes(json);
+  const masonryIndex = byName.get('Masonry')?.[0];
+  assert(masonryIndex !== undefined && json.nodes[masonryIndex].mesh !== undefined, 'missing fireplace masonry');
+  const masonry = json.meshes[json.nodes[masonryIndex].mesh];
+  const masonryTop = Math.max(...masonry.primitives.map((p) => json.accessors[p.attributes.POSITION].max[1]));
+  assert(Math.abs(masonryTop - E10_B0.levels.ridgeY) < 0.05, 'west fireplace breast must reach the shared ridge datum');
+  assert(E10_B0.zones.fireplace.wall === 'west', 'A7 fireplace anchor must remain on the west wall');
+  const stair = E10_B0.stair;
+  assert(stair.footprint.maxX === E10_B0.interior.maxX && stair.footprint.minX > 3.0,
+    'A7 stair must occupy the eastmost/right-hand strip of the ground floor');
+  assert(!byName.has('Room_02_LoftBedroom'), 'Room 2 must not be included in the Room 1 GLB');
+  return `S1 x=${span[0]}…${span[1]} · E1 ${east.leaves} leaves/${east.panes} panes · west fireplace y≤${masonryTop} · east stair`;
+});
 
 // ---------------------------------------------------------------- structure --
 const spec = {

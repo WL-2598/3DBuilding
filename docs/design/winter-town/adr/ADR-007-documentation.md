@@ -22,6 +22,7 @@ Create `docs/design/winter-town/` containing:
 | `visual-style-guide.md` | shared look: palette, light, materials, props |
 | `production-pipeline.md` | commands, toolchain, reproducibility, environment limits |
 | `performance-budget.md` | node/triangle/texture/size budgets |
+| `handoff.md` | branch/publish status and correction handoff |
 | `adr/ADR-001…008` | the decisions above |
 
 Register columns are fixed:
@@ -32,10 +33,10 @@ file_size_bytes, test_status, visual_review_status, production_status`.
 Rules:
 
 1. Only **verified** metadata is written (measured from the files, not recalled).
-2. Missing starter-pack material (Gemini multi-views, technical drawings,
-   section drawings, prop sheets, `A1` before it was supplied) is recorded as an
-   external dependency with its actual availability, never as if it were in the
-   repository.
+2. Missing material (A2–A7 image binaries, technical drawings, section drawings,
+   prop sheets, `A1` before it was supplied) is recorded as an external
+   dependency with its actual availability. User-verified A2–A7 text summaries
+   are recorded as summaries, never as files in the repo.
 3. E01 and E02 are registered too, with the same honesty about what is missing.
 
 ## Consequences
@@ -46,4 +47,5 @@ Rules:
 ## Compliance evidence
 
 `docs/design/winter-town/` exists with the eight files above plus eight ADRs;
-`asset-register.csv` carries E01, E02 and Room 1 with measured counts.
+`asset-register.csv` carries 14 assets/references under the 16-column header, and
+a CSV parse verified every row has exactly 16 fields.

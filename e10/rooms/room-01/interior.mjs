@@ -63,16 +63,19 @@ function buildOpenings(kit, root) {
   cyl(leaf, 'Brass', [dx + 0.3, 1.05, dz - 0.075], [dx + 0.3, 1.05, dz - 0.115], 0.065, 0.065, 18);
   cyl(leaf, 'Brass', [dx + 0.3, 1.05, dz - 0.115], [dx + 0.3, 1.05, dz - 0.15], 0.042, 0.042, 14);
   kit.rotation('Open_FrontDoor_S1', [[leaf, [0, 1, 0], [0, 1.35]]], 0.9);
-  // jamb lining inside the reveal (depth of the wall)
+  // Line the full wall reveal: the inner face is z=3.02, outer face z=3.30,
+  // so the jamb boards are centred on the wall centre (not the inner face).
+  const wallCentre = B.openingSpan(door).fixed;
   for (const x of [dx - w / 2 + 0.012, dx + w / 2 - 0.012]) {
-    box(doorNode, 'GoldenOak', [x, h / 2, SOUTH], [0.024, h, B.wallThickness]);
+    box(doorNode, 'GoldenOak', [x, h / 2, wallCentre], [0.024, h, B.wallThickness]);
   }
-  box(doorNode, 'GoldenOak', [dx, h + 0.012, SOUTH], [w, 0.024, B.wallThickness]);
-  // casing standing proud on the room side of the reveal
+  box(doorNode, 'GoldenOak', [dx, h + 0.012, wallCentre], [w, 0.024, B.wallThickness]);
+  // Casing sits on the room face and projects slightly into the living room.
+  const casingZ = SOUTH - 0.035;
   for (const x of [dx - w / 2 - 0.06, dx + w / 2 + 0.06]) {
-    box(doorNode, 'Walnut', [x, h / 2 + 0.05, B.exterior.maxZ], [0.12, h + 0.1, 0.02]);
+    box(doorNode, 'Walnut', [x, h / 2 + 0.05, casingZ], [0.12, h + 0.1, 0.08]);
   }
-  box(doorNode, 'Walnut', [dx, h + 0.1, B.exterior.maxZ], [w + 0.24, 0.14, 0.02]);
+  box(doorNode, 'Walnut', [dx, h + 0.1, casingZ], [w + 0.24, 0.14, 0.08]);
   // stone threshold step inside
   box(doorNode, 'Stone', [dx, 0.03, dz - 0.16], [w + 0.2, 0.06, 0.2]);
 
@@ -94,11 +97,13 @@ function buildOpenings(kit, root) {
       else if (o.wall === 'north') box(nodeRef, m, [a, y, NORTH + 0.06], [dims[0], dims[1], d]);
       else box(nodeRef, m, [EAST - 0.06, y, a], [d, dims[1], dims[0]]);
     };
-    // outer casing, deeper than the wall reveal so no wall edge is left exposed
-    place(along - half - 0.07, (y0 + y1) / 2, B.wallThickness + 0.14, [0.14, y1 - y0 + 0.24], 'Walnut');
-    place(along + half + 0.07, (y0 + y1) / 2, B.wallThickness + 0.14, [0.14, y1 - y0 + 0.24], 'Walnut');
-    place(along, y1 + 0.07, B.wallThickness + 0.14, [o.width + 0.28, 0.14], 'Walnut');
-    place(along, y0 - 0.07, B.wallThickness + 0.16, [o.width + 0.32, 0.14], 'Walnut');
+    // Full-depth casing: it lines the whole reveal and laps onto the plaster on
+    // both faces, so no unlit wall return is visible beside the glass.
+    const deep = B.wallThickness + 0.24;
+    place(along - half - 0.075, (y0 + y1) / 2, deep, [0.15, y1 - y0 + 0.3], 'Walnut');
+    place(along + half + 0.075, (y0 + y1) / 2, deep, [0.15, y1 - y0 + 0.3], 'Walnut');
+    place(along, y1 + 0.075, deep, [o.width + 0.3, 0.15], 'Walnut');
+    place(along, y0 - 0.075, deep, [o.width + 0.34, 0.15], 'Walnut');
     // inner architrave, room side, covers the plaster return
     const inX = o.wall === 'east' ? EAST - 0.005 : o.wall === 'west' ? -3.9 : null;
     if (o.wall === 'east') {
@@ -132,9 +137,12 @@ function buildOpenings(kit, root) {
     const vw = o.width - 0.12;
     const vh = y1 - y0 - 0.12;
     const vy = (y0 + y1) / 2;
-    if (o.wall === 'south') box(view, 'NightView', [along, vy, SOUTH - 0.10], [vw, vh, 0.02]);
-    else if (o.wall === 'north') box(view, 'NightView', [along, vy, NORTH + 0.10], [vw, vh, 0.02]);
-    else box(view, 'NightView', [EAST - 0.10, vy, along], [0.02, vh, vw]);
+    // Inside the wall cavity (never into the room): the south wall's interior
+    // face is at z = +3.02 and its exterior at +3.30, so the card goes deeper
+    // into the wall, not towards the room.
+    if (o.wall === 'south') box(view, 'NightView', [along, vy, SOUTH + 0.26], [vw, vh, 0.02]);
+    else if (o.wall === 'north') box(view, 'NightView', [along, vy, NORTH - 0.26], [vw, vh, 0.02]);
+    else box(view, 'NightView', [EAST + 0.26, vy, along], [0.02, vh, vw]);
     // timber sill inside
     place(along, y0 - 0.02, 0.22, [o.width + 0.3, 0.06], 'GoldenOak');
   }

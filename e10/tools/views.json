@@ -72,7 +72,8 @@
           1.2
         ]
       }
-    ]
+    ],
+    "closedWindows": true
   },
   "fireplace": {
     "pos": [
@@ -126,7 +127,8 @@
           1.2
         ]
       }
-    ]
+    ],
+    "closedWindows": true
   },
   "kitchen": {
     "pos": [
@@ -180,7 +182,8 @@
           1.2
         ]
       }
-    ]
+    ],
+    "closedWindows": true
   },
   "dining": {
     "pos": [
@@ -234,7 +237,8 @@
           1.2
         ]
       }
-    ]
+    ],
+    "closedWindows": true
   },
   "cutaway": {
     "pos": [
@@ -287,7 +291,8 @@
           1.2
         ]
       }
-    ]
+    ],
+    "closedWindows": true
   },
   "armchair": {
     "pos": [
@@ -437,6 +442,7 @@
           1.2
         ]
       }
-    ]
+    ],
+    "closedWindows": true
   }
 }

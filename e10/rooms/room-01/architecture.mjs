@@ -103,28 +103,34 @@ export function buildArchitecture(kit, room) {
     box(walls, 'Stone', [x, 0.16, z], [w, 0.32, d]);
   }
 
-  // Stone arch over the front door (segmental, rise 0.3 on a 1.1 m opening).
+  // Stone arch over the front door: a segmental ring, built only where it is
+  // actually above the opening (the shoulders), so nothing hangs inside the door.
   const door = B.openings.find((o) => o.id === 'S1');
-  const span = B.openingSpan(door);
   const halfW = door.width / 2;
   const rise = door.archRise;
   const radius = (halfW ** 2 + rise ** 2) / (2 * rise);
   const cy = door.height + rise - radius;
-  const steps = 13;
-  for (let i = 0; i < steps; i++) {
+  const steps = 9;
+  for (let i = 0; i < steps; i += 1) {
     const a0 = -halfW + (i / steps) * door.width;
     const a1 = -halfW + ((i + 1) / steps) * door.width;
-    const far = Math.max(Math.abs(a0), Math.abs(a1));
-    const innerY = cy + Math.sqrt(Math.max(0.0001, radius ** 2 - far ** 2));
-    const outerY = cy + Math.sqrt((radius + 0.3) ** 2 - far ** 2);
-    const y0 = Math.min(innerY, door.height - 0.015);
-    const y1 = Math.min(outerY, 2.83);
-    if (y1 - y0 > 0.005) {
-      box(walls, 'Stone', [(a0 + a1) / 2 + door.along, (y0 + y1) / 2, I.maxZ + HALF],
-        [a1 - a0 + 0.004, y1 - y0, T + 0.02]);
-    }
+    // inner edge follows the arch: the block only exists where the arch is below it
+    const inner = (a) => cy + Math.sqrt(Math.max(0, radius ** 2 - a * a));
+    const y0 = Math.min(inner(a0), inner(a1));
+    const y1 = Math.min(cy + Math.sqrt((radius + 0.26) ** 2 - Math.max(a0 * a0, a1 * a1)), door.height + rise + 0.05);
+    if (y1 - y0 < 0.02) continue;
+    box(walls, 'Stone', [(a0 + a1) / 2 + door.along, (y0 + y1) / 2, I.maxZ + HALF],
+      [a1 - a0 + 0.004, y1 - y0, T + 0.03]);
   }
-  void span;
+  // spandrel shoulders beside the arch, filling the wall up to the lintel band
+  for (const sgn of [-1, 1]) {
+    const xa = sgn * (halfW + 0.02);
+    const xb = sgn * (halfW + 0.26);
+    const y0 = door.height - 0.02;
+    const y1 = door.height + rise;
+    box(walls, 'Limewash', [(xa + xb) / 2 + door.along, (y0 + y1) / 2, I.maxZ + HALF],
+      [Math.abs(xb - xa), y1 - y0, T]);
+  }
 
   // --------------------------------------------------------------- ceiling --
   const loftEdge = B.levels.loftEdgeZ;
@@ -168,14 +174,29 @@ function hole(id) {
 }
 
 /** Column-wise solid decomposition of a wall with a top profile and holes. */
-function columnsOf(a0, a1, step, topAt, holes, yFrom = 0) {
+export function columnsOf(a0, a1, step, topAt, holes, yFrom = 0) {
+  // Keep the regular texture-friendly panel cadence, but also split exactly at
+  // each opening edge. A panel that merely touched a hole must not make its
+  // whole 0.5 m column disappear (which left dark side slits beside the door).
+  const breaks = [a0, a1];
+  for (let x = a0 + step; x < a1 - 1e-6; x += step) breaks.push(x);
+  for (const h of holes) {
+    if (h.a0 > a0 && h.a0 < a1) breaks.push(h.a0);
+    if (h.a1 > a0 && h.a1 < a1) breaks.push(h.a1);
+  }
+  breaks.sort((a, b) => a - b);
+  const xs = breaks.filter((x, i) => i === 0 || x - breaks[i - 1] > 1e-6);
   const out = [];
-  for (let x = a0; x < a1 - 1e-6; x += step) {
-    const x1 = Math.min(x + step, a1);
-    let intervals = [[yFrom, topAt((x + x1) / 2)]];
+  for (let i = 0; i < xs.length - 1; i += 1) {
+    const x = xs[i];
+    const x1 = xs[i + 1];
+    const midX = (x + x1) / 2;
+    let intervals = [[yFrom, topAt(midX)]];
     if (intervals[0][1] - yFrom < 1e-3) continue;
     for (const h of holes) {
-      if (h.a1 <= x || h.a0 >= x1) continue;
+      // With every opening edge in `breaks`, this is now an all-or-nothing
+      // horizontal intersection, so only the true opening span is subtracted.
+      if (midX <= h.a0 || midX >= h.a1) continue;
       intervals = subtract(intervals, [h.y0, h.y1]);
     }
     for (const [y0, y1] of intervals) {

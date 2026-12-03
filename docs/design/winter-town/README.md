@@ -9,8 +9,8 @@ authoritative documentation set (ADR-007).
 | --- | --- |
 | E01 Moonlight Bookstore | on `main`, tested, viewer |
 | E02 Northwatch windmill cottage | on `main`, no automated test |
-| **E10-B0 envelope** | **v001, the shared frame for the whole house** |
-| **E10 Room 1 · living room** | **v001 GLB, 8/8 tests, conditional visual sign-off** |
+| **E10-B0 envelope** | **v001 shared frame; A2–A7 text audit recorded; un-dimensioned side/roof supplements pending** |
+| **E10 Room 1 · living room** | **v001 GLB, 9/9 tests; south door gaps fixed; A2–A7 text-audited** |
 | E10 Room 2 · loft bedroom | blocked: awaits the `I01` reference image |
 | E10 exterior | not started (after rooms) |
 | E10 courtyard | not started |
@@ -41,7 +41,7 @@ Preview renders (needs the headless-Chromium tooling described in
 ```bash
 LD_LIBRARY_PATH=/tmp/al2023/lib \
   node e10/tools/render.mjs e10/assets/e10-pink-teddy-house-room-01-living-room-v001.glb e10/results \
-  --views=overview,fireplace,kitchen,south,cutaway --size=1280x800
+  --views=overview,fireplace,kitchen,dining,south,cutaway --size=1280x800
 ```
 
 ## Documents
@@ -52,6 +52,7 @@ LD_LIBRARY_PATH=/tmp/al2023/lib \
 - [`visual-style-guide.md`](visual-style-guide.md) — palette, light, materials
 - [`production-pipeline.md`](production-pipeline.md) — commands, toolchain, limits
 - [`performance-budget.md`](performance-budget.md) — node/triangle/texture budgets
+- [`handoff.md`](handoff.md) — Room 1 correction and publication-freeze record
 - [`adr/`](adr/) — ADR-001 … ADR-008
 
 ## Room 1 at a glance
@@ -59,10 +60,10 @@ LD_LIBRARY_PATH=/tmp/al2023/lib \
 | | |
 | --- | --- |
 | GLB | `e10/assets/e10-pink-teddy-house-room-01-living-room-v001.glb` |
-| size / SHA-256 | 6,570,320 bytes / `8d230ae6…fb4c795` |
-| nodes / triangles / materials / textures | 61 / 69,978 / 48 / 12 |
+| size / SHA-256 | 6,571,264 bytes / `d67a7674…f91b3a32` |
+| nodes / triangles / materials / textures | 61 / 69,990 / 48 / 12 |
 | animation clips | 8 (front door + 7 window leaves) |
-| tests | 8/8 (`node tests/e10/room-01-structure.mjs`) |
+| tests | 9/9 (`node tests/e10/room-01-structure.mjs`) |
 | screenshots | `e10/results/*-{overview,fireplace,kitchen,dining,south,cutaway}.png` |
 
 ## Repo layout

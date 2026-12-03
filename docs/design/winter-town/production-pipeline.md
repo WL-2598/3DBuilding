@@ -19,7 +19,7 @@ No Blender, no PIL, no numpy, no system browser.
 npm ci
 bash  e10/tools/make-textures.sh                       # e10/textures/*  (~50 s)
 node  e10/rooms/room-01/room-01-living-room.mjs        # e10/assets/*.glb
-node  tests/e10/room-01-structure.mjs                  # 8 checks
+node  tests/e10/room-01-structure.mjs                  # 9 checks
 node  e02/build.mjs                                    # E02 regression
 node  tests/structure.mjs                              # E01 regression
 ```
@@ -33,7 +33,7 @@ mkdir -p /tmp/shot && cd /tmp/shot && npm i puppeteer-core @sparticuz/chromium
 cd -   # back to the repo
 LD_LIBRARY_PATH=/tmp/al2023/lib \
   node e10/tools/render.mjs e10/assets/e10-pink-teddy-house-room-01-living-room-v001.glb \
-       e10/results --views=overview,fireplace,kitchen,south,cutaway --size=1280x800
+       e10/results --views=overview,fireplace,kitchen,dining,south,cutaway --size=1280x800
 ```
 
 `render.mjs` serves the page from a throwaway local HTTP server, loads the GLB
@@ -50,7 +50,7 @@ accents live in the file.
 - `tests/e10/room-01-structure.mjs` rebuilds the GLB and compares bytes, so any
   non-determinism fails the build.
 
-Measured: Room 1 GLB rebuilds byte-identically (6,570,320 bytes).
+Measured 2026-12-03: Room 1 GLB rebuilds byte-identically (6,571,264 bytes; SHA-256 `d67a76745f493c308f165bce94ddae583e184691de72e44efa939c04f91b3a32`).
 
 ## Known limits and deviations
 

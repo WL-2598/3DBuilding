@@ -97,8 +97,9 @@ export const E10_B0 = {
       note: 'In the south gable above the void, so it lights the double-height bay.' },
     { id: 'N1', name: 'Kitchen window', wall: 'north', along: 0.35, width: 1.1, height: 0.95,
       sill: 1.28, head: 'flat', room: 'room-01', leaves: 1, panes: 4 },
-    { id: 'E1', name: 'Dining double casement', wall: 'east', along: 1.95, width: 1.85,
-      height: 1.85, sill: 0.85, head: 'flat', room: 'room-01', leaves: 2, panes: 8 },
+    { id: 'E1', name: 'Dining four-pane double casement', wall: 'east', along: 1.95, width: 1.85,
+      height: 1.85, sill: 0.85, head: 'flat', room: 'room-01', leaves: 2, panes: 4,
+      note: 'A5 specifies four panes; keep the double-leaf casement from I03 because A5 does not specify sash count.' },
   ],
 
   // ---- rooms -------------------------------------------------------------
@@ -142,6 +143,16 @@ export const E10_B0 = {
       why: 'I03 shows the loft rail looking down into the living volume; both rooms share the edge at z = 0.55.' },
     { id: 'SUP-05', what: 'Ownership table',
       why: 'Rooms 1 and 2 are separate GLBs; one owner per shared element is how the final assembly avoids a doubled floor, a second wall skin or two ceilings.' },
+    { id: 'SUP-06', what: 'A3 north/rear window group: two ground-floor four-pane windows and one centred loft four-pane window',
+      why: 'The user identified these A3 openings as Gemini inference, not A1 facts. Keep them as reference-only design until dimensions and approval are available; do not cut them into v001.' },
+    { id: 'SUP-07', what: 'A4 west-side ground-floor double four-pane window, flower box and wall sconce',
+      why: 'A4 describes the window, but its position and opening dimensions were not supplied. Record the conflict with the currently solid west wall; do not invent a cutout.' },
+    { id: 'SUP-08', what: 'A5 east-side loft four-pane window and flower box',
+      why: 'A5 describes a side gable window, but cross-gable geometry and opening dimensions are not yet specified. Keep it pending the exterior design step.' },
+    { id: 'SUP-09', what: 'A2-A6 cross-gable roof, porch-roof projection, valleys, snow junction and chimney penetration',
+      why: 'The supplied descriptions confirm this qualitative form but provide no numeric ridge/valley coordinates. Preserve the E10-B0 main ridge datum and defer the junction geometry to the exterior asset.' },
+    { id: 'SUP-10', what: 'A7 vertical alignment constraint between the west fireplace and exterior chimney',
+      why: 'Room 1 places the fireplace on the west wall and carries the masonry breast to ridgeY; the later exterior chimney must share that vertical alignment.' },
   ],
 
   /** Interior roof-underside height at a given x. */
@@ -156,10 +167,21 @@ export const E10_B0 = {
   /** World span of an opening, for cutting walls and for layout assertions. */
   openingSpan(o) {
     const half = o.width / 2;
+    const c = E10_B0.wallThickness / 2; // wall centre offset from the interior face
     if (o.wall === 'south' || o.wall === 'north') {
-      return { a: [o.along - half, o.along + half], fixed: o.wall === 'south' ? 3.02 : -3.02 };
+      return {
+        a: [o.along - half, o.along + half],
+        fixed: o.wall === 'south' ? E10_B0.interior.maxZ + c : E10_B0.interior.minZ - c,
+        inner: o.wall === 'south' ? E10_B0.interior.maxZ : E10_B0.interior.minZ,
+        outer: o.wall === 'south' ? E10_B0.exterior.maxZ : E10_B0.exterior.minZ,
+      };
     }
-    return { a: [o.along - half, o.along + half], fixed: o.wall === 'east' ? 4.12 : -4.12 };
+    return {
+      a: [o.along - half, o.along + half],
+      fixed: o.wall === 'east' ? E10_B0.interior.maxX + c : E10_B0.interior.minX - c,
+      inner: o.wall === 'east' ? E10_B0.interior.maxX : E10_B0.interior.minX,
+      outer: o.wall === 'east' ? E10_B0.exterior.maxX : E10_B0.exterior.minX,
+    };
   },
 
   /** Bounding box of the finished building, snow roof included. */

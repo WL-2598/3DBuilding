@@ -8,13 +8,13 @@ test's spec object.
 
 | Metric | Budget | Room 1 actual | Headroom |
 | --- | --- | --- | --- |
-| triangles | 260,000 | 69,978 | 73 % |
+| triangles | 260,000 | 69,990 | 73 % |
 | nodes | 150 | 61 | 59 % |
 | materials | 60 | 48 | 20 % |
 | embedded images | 16 | 12 | 25 % |
-| texture bytes | 3 MB | 0.50 MB | 83 % |
+| texture bytes | 3 MB | 496 KB | 83 % |
 | single texture edge | 1024 px | 1024 px | at limit by design |
-| GLB file size | 10 MB (LFS line) | 6.27 MB | 37 % |
+| GLB file size | 10 MB (LFS line) | 6.57 MB (6.27 MiB) | 34 % |
 | draw-call primitives | 120 | 50 meshes / ≈ 60 primitives | — |
 
 Room 1 vertices: ≈ 150 k (unwelded; welding halves this but tears hard edges, so
@@ -36,7 +36,7 @@ it is off — see `production-pipeline.md`).
 | --- | --- | --- | --- | --- | --- |
 | E01 `Moonlight.glb` | 185,152 | 453 | 49 | 19.2 MB | flat node list, 453 nodes is the anti-pattern ADR-003 rejects |
 | E02 `e02/Northwatch.glb` | 281,991 | 59 | 25 | 48.0 MB | batched assemblies, no room-level cutaway |
-| E10 Room 1 | 69,978 | 61 | 48 | 6.3 MB | semantic groups, per-room budget |
+| E10 Room 1 | 69,990 | 61 | 48 | 6.57 MB (6.27 MiB) | semantic groups, per-room budget |
 
 ## Why the budgets are set where they are
 

@@ -62,6 +62,16 @@ window.__render = async (spec) => {
   for (const c of [...scene.children]) if (c.name === 'MODEL') scene.remove(c);
   root.name = 'MODEL';
   scene.add(root);
+  // Review renders show the joinery closed; the hinge clips stay in the GLB for
+  // the interactive viewer. Doors and window leaves are reset to identity.
+  if (spec.closedWindows) {
+    root.traverse((o) => {
+      if (o.name && (o.name.startsWith('WindowLeaf_') || o.name.startsWith('FrontDoorLeaf'))) {
+        o.rotation.set(0, 0, 0);
+        o.quaternion.set(0, 0, 0, 1);
+      }
+    });
+  }
   // lights from spec
   for (const c of [...scene.children]) if (c.isLight) scene.remove(c);
   for (const L of spec.lights ?? []) {

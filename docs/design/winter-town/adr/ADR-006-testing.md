@@ -44,17 +44,20 @@ to grow per asset and still mean something.
 
 ## Compliance evidence
 
-Run output (8/8):
+Run output (9/9, 2026-12-03):
 
 ```
-PASS  GLB parses and passes shared validation   61 nodes · 69978 tris · 48 materials
-PASS  generator is reproducible byte-for-byte   6416 KB, identical
-PASS  node hierarchy follows ADR-003            9 paths
-PASS  envelope compliance                        x -4.43..4.43 · y -0.10..7.40 · z -3.33..3.33
-PASS  loft deck leaves the front bay open       deck stops at z=0.67 (loft edge 0.55)
-PASS  every opening is realised                 6 openings, 8 clips
-PASS  textures embedded, sized, in budget       12 images, 496 KB
-PASS  no wall, floor or ceiling duplicated      envelope E10-B0 v001, 7 owned elements
+PASS  south cutout, A5 pane count and A7 fireplace/stair anchors  S1 x=-0.65…0.45 · E1 2 leaves/4 panes · west fireplace to y=7.40 · east stair
+PASS  GLB parses and passes shared validation                      61 nodes · 69990 tris · 48 materials
+PASS  generator is reproducible byte-for-byte                      6417 KB, identical
+PASS  node hierarchy follows ADR-003                               9 paths
+PASS  envelope compliance                                         x -4.43..4.43 · y -0.10..7.40 · z -3.33..3.33
+PASS  loft deck leaves the front bay open                          deck stops at z=0.67 (loft edge 0.55)
+PASS  every opening in the envelope is realised                    6 openings, 8 clips
+PASS  textures are embedded, sized and within budget               12 images, 496 KB
+PASS  no wall, floor or ceiling is duplicated                      envelope E10-B0 v001, 7 owned elements
 ```
 
-and E01 still passes: `node tests/structure.mjs` → all assertions passed.
+The south-wall check exercises the exact opening-edge decomposition that
+prevents the S1 slits. E01 still passes: `node tests/structure.mjs` → all
+assertions passed; the E02 rebuild remains byte-identical.

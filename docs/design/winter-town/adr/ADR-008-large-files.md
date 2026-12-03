@@ -28,7 +28,7 @@ grow, and a 48 MB binary in normal Git makes every clone slow forever.
 | `git lfs version` | **not installed** — `git: 'lfs' is not a git command` |
 | `apt-get install git-lfs` | package not available in this sandbox |
 | LFS quota | cannot be queried without the client |
-| Room 1 GLB size | 6,570,320 bytes (6.56 MB) — **under** the 10 MB line |
+| Room 1 GLB size | 6,571,264 bytes (6.57 MB / 6.27 MiB) — **under** the 10 MB line |
 
 So nothing is blocked for Room 1: it is below the threshold, and it does not need
 LFS to be committed. The attribute is in place for the first asset that crosses
@@ -50,5 +50,8 @@ $ git check-attr -a e10/assets/e10-pink-teddy-house-room-01-living-room-v001.glb
 ... filter: lfs
 ```
 
-`git status --short` shows `.gitattributes` as a new file; E01/E02 blobs are
-untouched (`git diff --stat` only reports `e02/kit.mjs`, the ADR-005 adapter).
+`.gitattributes` is committed on the session branch and `git check-attr` reports
+the LFS filter. The current Room 1 artifact is below the threshold, so it remains
+a normal Git blob. E01/E02 GLBs were not migrated or rewritten; the final E02
+rebuild and E01 structure test are part of the regression run. No push was made
+for the current correction.
