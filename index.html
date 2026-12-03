@@ -1,0 +1,308 @@
+<!doctype html>
+<html lang="zh-CN">
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width,initial-scale=1" /><title>
+    Moonlight Bookstore · 模型预览</title
+  ><style>
+    * {
+      box-sizing: border-box;
+    }
+    body {
+      margin: 0;
+      background: radial-gradient(ellipse at 50% 51%, #45566a, #192535 72%, #111a27);
+      color: #fff4df;
+      font: 15px system-ui;
+    }
+    canvas {
+      display: block;
+      touch-action: none;
+    }
+    header,
+    footer,
+    a {
+      position: fixed;
+      z-index: 1;
+    }
+    header {
+      top: 5%;
+      left: 4%;
+      pointer-events: none;
+    }
+    small {
+      letter-spacing: 0.22em;
+      color: #e0c498;
+    }
+    h1 {
+      font: clamp(24px, 3vw, 48px) Georgia;
+      margin: 9px 0;
+    }
+    footer {
+      bottom: 4%;
+      left: 4%;
+      color: #d1d7dc;
+    }
+    a {
+      bottom: 3%;
+      right: 4%;
+      color: #fff1d8;
+      text-decoration: none;
+      border: 1px solid #998d79;
+      padding: 9px 15px;
+      border-radius: 4px;
+    }
+    button {
+      position: fixed;
+      top: 5%;
+      right: 4%;
+      z-index: 1;
+      background: #243341;
+      color: #fff1d8;
+      border: 1px solid #998d79;
+      padding: 9px 14px;
+      border-radius: 4px;
+      cursor: pointer;
+    }
+    #openings {
+      position: fixed;
+      top: calc(5% + 48px);
+      right: 4%;
+      display: grid;
+      gap: 7px;
+      z-index: 1;
+    }
+    #openings button {
+      position: static;
+    }
+    #study,
+    #elevation {
+      background: #243341;
+      color: #fff1d8;
+      border: 1px solid #998d79;
+      padding: 8px;
+      border-radius: 4px;
+    }
+  </style>
+  <header>
+    <small>建筑模型 / E01</small>
+    <h1>Moonlight Bookstore</h1>
+  </header>
+  <button id="clay" disabled>查看白模</button>
+  <div id="openings"><button id="section" disabled>剖开看书店</button><button id="fire" disabled>熄灭炉火</button
+    ><button id="flue" disabled>俯看烟道</button
+    ><select id="elevation" disabled aria-label="正看二楼窗框">
+      <option value="">外观全景</option>
+      <option value="gable">正看中央山墙窗</option>
+      <option value="leftWing">正看左阳台窗</option>
+      <option value="rightWing">正看右阳台窗</option>
+      <option value="leftSide">正看左侧墙窗</option>
+      <option value="rightSide">正看右侧墙窗</option></select
+    ><select id="study" hidden aria-label="室内视角">
+      <option value="overview">室内全景</option>
+      <option value="lower">一层正视</option>
+      <option value="stairs">楼梯与壁炉</option>
+      <option value="upper">二楼回廊</option>
+      <option value="plan">夹层俯视</option>
+    </select>
+  </div>
+  <footer id="hint">正在加载模型…</footer>
+  <a href="Moonlight.glb" download>下载 GLB ↓</a>
+  <script type="importmap">
+    {
+      "imports": {
+        "three": "./node_modules/three/build/three.module.js",
+        "three/addons/": "./node_modules/three/examples/jsm/"
+      }
+    }
+  </script>
+  <script type="module">
+    import { upperElevations } from './elevation-view.js';
+    import { installHearth } from './hearth.js';
+    import { enablePicking } from './picking.js';
+    import * as T from 'three';
+    import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
+    import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
+    let r = new T.WebGLRenderer({ antialias: true, alpha: true });
+    document.body.append(r.domElement);
+    r.toneMapping = T.ACESFilmicToneMapping;
+    r.toneMappingExposure = 1.05;
+    r.shadowMap.enabled = true;
+    r.shadowMap.type = T.PCFShadowMap;
+    r.setPixelRatio(Math.min(devicePixelRatio, 2));
+    let s = new T.Scene(),
+      c = new T.PerspectiveCamera(34, 1, 0.1, 150),
+      o = new OrbitControls(c, r.domElement);
+    o.target.set(0, 3.1, 0);
+    o.maxPolarAngle = Math.PI * 0.5;
+    o.minDistance = 7;
+    o.maxDistance = 38;
+    s.add(new T.HemisphereLight(0xfff6e7, 0xc9d9ee, 1.95));
+    let mixer, hearth;
+    const clock = new T.Clock();
+    new GLTFLoader().load(
+      'Moonlight.glb',
+      (g) => {
+        s.add(g.scene);
+        hearth = installHearth(s, g.scene);
+        const section = document.getElementById('section');
+        let inside = false;
+        section.disabled = false;
+        const flue = document.getElementById('flue');
+        let saved = null;
+        function leaveFlue() {
+          if (!saved) return;
+          c.position.copy(saved.pos);
+          o.target.copy(saved.target);
+          c.fov = saved.fov;
+          o.minDistance = 7;
+          o.enabled = true;
+          saved = null;
+          c.updateProjectionMatrix();
+          o.update();
+          flue.textContent = '俯看烟道';
+        }
+        flue.disabled = false;
+        flue.onclick = () => {
+          if (saved) {
+            leaveFlue();
+            return;
+          }
+          saved = { pos: c.position.clone(), target: o.target.clone(), fov: c.fov };
+          o.enabled = false;
+          o.minDistance = 0.2;
+          o.target.copy(hearth.bed);
+          c.position.copy(hearth.mouth);
+          c.position.y += 0.85;
+          c.position.z += 0.003;
+          c.fov = 12;
+          c.updateProjectionMatrix();
+          c.lookAt(o.target);
+          flue.textContent = '返回原视角';
+        };
+        const study = document.querySelector('#study');
+        study.onchange = () => {
+          leaveFlue();
+          const views = {
+            overview: [
+              [2.3, 5.8, 12],
+              [0, 2.35, -1.1],
+            ],
+            lower: [
+              [0, 1.78, 7.1],
+              [0, 1.56, -1.9],
+            ],
+            stairs: [
+              [-3.8, 2.45, 5.5],
+              [1.54, 1.93, -1.73],
+            ],
+            upper: [
+              [0.55, 4.56, 6.4],
+              [-0.22, 4.19, -2.0],
+            ],
+            plan: [
+              [0, 12, -0.9],
+              [0, 2, -0.91],
+            ],
+          };
+          const [pos, aim] = views[study.value];
+          c.position.fromArray(pos);
+          o.target.fromArray(aim);
+          for (const n of g.scene.children) if (n.userData.ceiling) n.visible = study.value !== 'plan';
+          o.minDistance = 1;
+          o.update();
+        };
+        const elevation = document.getElementById('elevation'),
+          views = upperElevations(g.scene);
+        elevation.disabled = false;
+        elevation.onchange = () => {
+          leaveFlue();
+          const view = views.get(elevation.value);
+          if (view) {
+            o.minDistance = 1.5;
+            c.fov = 27;
+            o.target.copy(view.center);
+            c.position.copy(view.center).addScaledVector(view.normal, Math.max(4, 6 / c.aspect));
+          } else {
+            o.minDistance = 7;
+            c.fov = 34;
+            o.target.set(0, 3.1, 0);
+            c.position.set(-9.6, 7.95, Math.max(12.8, 16 / c.aspect));
+          }
+          c.updateProjectionMatrix();
+          o.update();
+        };
+        section.onclick = () => {
+          leaveFlue();
+          inside = !inside;
+          elevation.hidden = inside;
+          elevation.value = '';
+          c.fov = 34;
+          c.updateProjectionMatrix();
+          study.hidden = !inside;
+          study.value = 'overview';
+          o.minDistance = inside ? 1 : 7;
+          for (const child of g.scene.children)
+            child.visible = !inside || child.userData.interior === true;
+          section.textContent = inside ? '合上外墙' : '剖开看书店';
+          o.target.set(0, inside ? 2.35 : 3.1, inside ? -1.1 : 0);
+          c.position.set(
+            inside ? 2.3 : 5,
+            inside ? 5.8 : 6.5,
+            Math.max(inside ? 11 : 16, (inside ? 14 : 17) / c.aspect),
+          );
+          o.update();
+        };
+        mixer = new T.AnimationMixer(g.scene);
+        enablePicking(r.domElement,c,g.scene,mixer,g.animations,()=>!inside);
+        let white = false;
+        const plaster = new T.MeshStandardMaterial({
+          color: 0xd5cabc,
+          side: T.DoubleSide,
+          flatShading: true,
+        });
+        const parts = [];
+        g.scene.traverse((m) => {
+          if (m.isMesh) {
+            parts.push([m, m.material]);
+            m.receiveShadow = true;
+            m.castShadow = !m.material.transparent && m.userData.flame === undefined;
+          }
+        });
+        const key = new T.DirectionalLight(0xfff0df, 1.8);
+        key.position.set(-4, 8, 5);
+        key.castShadow = true;
+        key.shadow.mapSize.set(2048, 2048);
+        Object.assign(key.shadow.camera, { left: -7, right: 7, top: 8, bottom: -6, near: 0.1, far: 26 });
+        key.shadow.camera.updateProjectionMatrix();
+        key.shadow.bias = -0.00035;
+        key.shadow.normalBias = 0.015;
+        key.position.set(-5, 10, 7);
+        s.add(key);
+        key.intensity = 1.5;
+        clay.disabled = false;
+        clay.onclick = () => {
+          white = !white;
+          key.intensity = white ? 1.8 : 1.5;
+          for (const [m, mat] of parts) m.material = white ? plaster : mat;
+          clay.textContent = white ? '恢复贴图' : '查看白模';
+        };
+        hint.textContent = '点门窗开合 · 拖动旋转 · 双指或滚轮缩放';
+      },
+      undefined,
+      () => (hint.textContent = '模型加载失败，请刷新重试'),
+    );
+    function size() {
+      r.setSize(innerWidth, innerHeight);
+      c.aspect = innerWidth / innerHeight;
+      c.updateProjectionMatrix();
+      c.position.set(-9.6, 7.95, Math.max(12.8, 16 / c.aspect));
+      o.update();
+    }
+    size();
+    onresize = size;
+    r.setAnimationLoop(() => {
+      const dt = clock.getDelta();
+      mixer?.update(dt);
+      hearth?.update(dt);
+      r.render(s, c);
+    });
+  </script>
+</html>
