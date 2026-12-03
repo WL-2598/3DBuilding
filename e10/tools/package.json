@@ -1,0 +1,10 @@
+{
+  "name": "e10-preview-tools",
+  "private": true,
+  "type": "module",
+  "description": "Headless preview renderer for E10 assets (dev-only tooling, not part of the asset build).",
+  "dependencies": {
+    "puppeteer-core": "^24.0.0",
+    "@sparticuz/chromium": "^140.0.0"
+  }
+}
