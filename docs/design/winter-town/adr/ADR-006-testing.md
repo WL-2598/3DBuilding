@@ -77,3 +77,23 @@ PASS  all geometry stays in the loft and beneath the B0 roof    x -4.12…4.12 �
 PASS  no Room 1 shell, stair or unlisted opening is duplicated  one loft-only asset · SUP-11 supplemental furniture, no shell/opening duplication
 PASS  asset and image data are embedded and within budget       5 images · 90 KB embedded
 ```
+
+## Exterior v001 evidence · 2026-12-03
+
+`tests/e10/exterior-structure.mjs` applies the shared GLB validator with a
+semantic exterior profile, then checks: all six E10-B0 opening records, the
+five corresponding window glazing meshes and exterior door leaf, no unapproved
+Room 2/A3/A4/A5 aperture, B0 roof slopes and
+thickness/clearance, porch and chimney placements, measured global bounds,
+reference source hashes, embedded texture-manifest bytes/bindings, and a
+byte-identical rebuild. It intentionally does not require a duplicate Room 1
+shell. Output: **11/11 checks passed**.
+
+Measured exterior GLB: 4,173,056 bytes; 86 nodes, 58 meshes, 103,812 vertices,
+39,158 triangles, 11 materials, four 1024×1024 embedded JPEGs (276,721 bytes),
+no animations; SHA-256
+`36a5c0a2275b990ffdf7a34b5929aeb0cc9be354252dae01c0c3e641efdf1c3f`. The test
+also confirmed the texture manifest byte-for-byte against the source JPEGs.
+Room 1 remained 9/9, Room 2 7/7, and E01 `tests/structure.mjs` passed in this
+run. E02 was not rebuilt: no shared generator code changed in the exterior
+work.

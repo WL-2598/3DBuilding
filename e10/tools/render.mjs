@@ -23,6 +23,8 @@ const outDir = args[1] ?? path.join(repo, 'e10/results');
 const opt = Object.fromEntries(args.slice(2).map((a) => a.replace(/^--/, '').split('=')));
 const size = (opt.size ?? '1280x800').split('x').map(Number);
 const views = (opt.views ?? 'overview,closeup').split(',');
+const contextGlbPaths = (opt['context-glbs'] ?? '').split(',').filter(Boolean);
+const contextGlbs = contextGlbPaths.map((file) => fs.readFileSync(file).toString('base64'));
 
 if (!glbPath) {
   console.error('usage: node e10/tools/render.mjs <glb> [outDir] [--views=...] [--size=WxH]');
@@ -42,6 +44,7 @@ const page_html = `<!doctype html><html><head><meta charset="utf-8"><style>
 import * as THREE from 'three';
 import {GLTFLoader} from 'three/addons/loaders/GLTFLoader.js';
 const bin = Uint8Array.from(atob(window.__GLB__), c => c.charCodeAt(0));
+const contextBins = (window.__CONTEXT_GLBS__ ?? []).map(s => Uint8Array.from(atob(s), c => c.charCodeAt(0)));
 const loader = new GLTFLoader();
 const renderer = new THREE.WebGLRenderer({antialias:true, preserveDrawingBuffer:true});
 renderer.setPixelRatio(1);
@@ -61,10 +64,21 @@ window.__render = async (spec) => {
   scene.background = new THREE.Color(spec.background ?? 0x0b0a0c);
   // remove previous model and any render-only context from the last view
   for (const c of [...scene.children]) {
-    if (c.name === 'MODEL' || c.name === 'PREVIEW_CONTEXT') scene.remove(c);
+    if (c.name === 'MODEL' || c.name === 'PREVIEW_CONTEXT' || c.name.startsWith('CONTEXT_MODEL_')) scene.remove(c);
   }
   root.name = 'MODEL';
   scene.add(root);
+  const modelRoots = [root];
+  for (let i = 0; i < contextBins.length; i += 1) {
+    const contextBuffer = contextBins[i].buffer.slice(
+      contextBins[i].byteOffset,
+      contextBins[i].byteOffset + contextBins[i].byteLength,
+    );
+    const context = await loader.parseAsync(contextBuffer, '');
+    context.scene.name = 'CONTEXT_MODEL_' + i;
+    scene.add(context.scene);
+    modelRoots.push(context.scene);
+  }
   // Optional context is render-only. Room 2 deliberately does not duplicate
   // Room 1's loft deck, but its screenshots can show this neutral contact plane.
   if (spec.previewGround || spec.previewNorthWall) {
@@ -104,12 +118,16 @@ window.__render = async (spec) => {
   // Review renders show the joinery closed; the hinge clips stay in the GLB for
   // the interactive viewer. Doors and window leaves are reset to identity.
   if (spec.closedWindows) {
-    root.traverse((o) => {
+    for (const modelRoot of modelRoots) modelRoot.traverse((o) => {
       if (o.name && (o.name.startsWith('WindowLeaf_') || o.name.startsWith('FrontDoorLeaf'))) {
         o.rotation.set(0, 0, 0);
         o.quaternion.set(0, 0, 0, 1);
       }
     });
+  }
+  if (spec.hideNodes) {
+    const hidden = new Set(spec.hideNodes);
+    scene.traverse((o) => { if (hidden.has(o.name)) o.visible = false; });
   }
   // lights from spec
   for (const c of [...scene.children]) if (c.isLight) scene.remove(c);
@@ -141,9 +159,9 @@ const server = http.createServer(async (req, res) => {
   const url = new URL(req.url, 'http://localhost');
   if (url.pathname === '/') {
     res.writeHead(200, { 'content-type': 'text/html' });
-    res.end(page_html.replace('window.__GLB__', `window.__GLB__`).replace(
+    res.end(page_html.replace(
       '<script type="importmap">',
-      `<script>window.__GLB__=${JSON.stringify(glb.toString('base64'))};</script><script type="importmap">`));
+      `<script>window.__GLB__=${JSON.stringify(glb.toString('base64'))};window.__CONTEXT_GLBS__=${JSON.stringify(contextGlbs)};</script><script type="importmap">`));
     return;
   }
   const rel = url.pathname;

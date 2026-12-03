@@ -1,0 +1,70 @@
+{
+  "manifestVersion": 1,
+  "asset": "e10-pink-teddy-house-exterior-v001",
+  "generator": "e10/exterior/exterior.mjs",
+  "materialSource": "e10/exterior/materials.mjs",
+  "embedding": "JPEG bytes are embedded unchanged from e10/textures/; all flat PBR materials are authored in the GLB and have no image dependency.",
+  "embeddedTextureBytes": 276721,
+  "images": [
+    {
+      "imageIndex": 0,
+      "textureIndex": 0,
+      "source": "e10/textures/walnut-color.jpg",
+      "role": "sRGB base color",
+      "materials": ["ExteriorTimber", "ExteriorTimberDark", "ExteriorRoofWood"],
+      "mimeType": "image/jpeg",
+      "width": 1024,
+      "height": 1024,
+      "bytes": 14335,
+      "sha256": "68a46e1e90d0b5e0a2c6c71fbe87572124e8acf2e6495bdaccd1cd3f03a088c9",
+      "embeddedUnchanged": true
+    },
+    {
+      "imageIndex": 1,
+      "textureIndex": 1,
+      "source": "e10/textures/walnut-normal.jpg",
+      "role": "tangent-space normal",
+      "materials": ["ExteriorTimber", "ExteriorTimberDark", "ExteriorRoofWood"],
+      "mimeType": "image/jpeg",
+      "width": 1024,
+      "height": 1024,
+      "bytes": 15698,
+      "sha256": "9e3d2ed13ad7ab8b20e331302a8f5376e0c79518818e7b6fa96fbd797dbab266",
+      "embeddedUnchanged": true
+    },
+    {
+      "imageIndex": 2,
+      "textureIndex": 2,
+      "source": "e10/textures/limestone-color.jpg",
+      "role": "sRGB base color",
+      "materials": ["ExteriorStone", "ExteriorStoneLight"],
+      "mimeType": "image/jpeg",
+      "width": 1024,
+      "height": 1024,
+      "bytes": 65683,
+      "sha256": "d3c40b184c5650a8db22554f6a906c728ee04f7e629e8125b4e1f37ad17e5fb6",
+      "embeddedUnchanged": true
+    },
+    {
+      "imageIndex": 3,
+      "textureIndex": 3,
+      "source": "e10/textures/limestone-normal.jpg",
+      "role": "tangent-space normal",
+      "materials": ["ExteriorStone", "ExteriorStoneLight"],
+      "mimeType": "image/jpeg",
+      "width": 1024,
+      "height": 1024,
+      "bytes": 181005,
+      "sha256": "5bbd856eef2629c7c53e3829558ae12e42e7e36f9a7da3d68ca6de20ff6c2cea",
+      "embeddedUnchanged": true
+    }
+  ],
+  "flatMaterials": [
+    "RoofSnow",
+    "Ice",
+    "WindowGlass",
+    "LanternGlass",
+    "ExteriorIron",
+    "ChimneySoot"
+  ]
+}

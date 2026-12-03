@@ -665,5 +665,276 @@
       "roughness": 0.92
     },
     "background": "#0b1730"
+  },
+  "exterior-overview": {
+    "pos": [
+      10.5,
+      9.0,
+      13.5
+    ],
+    "target": [
+      0.0,
+      4.15,
+      0.75
+    ],
+    "fov": 46,
+    "previewGround": {
+      "width": 14.0,
+      "depth": 14.0,
+      "centerX": 0.0,
+      "centerZ": 0.7,
+      "y": -0.04,
+      "color": "#d7dce1",
+      "roughness": 0.96
+    },
+    "lights": [
+      {
+        "type": "hemi",
+        "sky": "#dceaff",
+        "ground": "#33271e",
+        "intensity": 1.05
+      },
+      {
+        "type": "dir",
+        "color": "#fff0d5",
+        "intensity": 1.55,
+        "pos": [
+          -5,
+          10,
+          8
+        ]
+      },
+      {
+        "type": "point",
+        "color": "#ffbd70",
+        "intensity": 24,
+        "distance": 18,
+        "pos": [
+          0.0,
+          2.8,
+          3.6
+        ]
+      }
+    ],
+    "background": "#101b31",
+    "hideNodes": [
+      "Lantern_1",
+      "Lantern_2"
+    ]
+  },
+  "exterior-front": {
+    "pos": [
+      -0.5,
+      5.1,
+      15.0
+    ],
+    "target": [
+      0.0,
+      4.0,
+      0.45
+    ],
+    "fov": 47,
+    "previewGround": {
+      "width": 13.0,
+      "depth": 13.0,
+      "centerX": 0.0,
+      "centerZ": 0.7,
+      "y": -0.04,
+      "color": "#d7dce1",
+      "roughness": 0.96
+    },
+    "lights": [
+      {
+        "type": "hemi",
+        "sky": "#dceaff",
+        "ground": "#30251d",
+        "intensity": 1.0
+      },
+      {
+        "type": "dir",
+        "color": "#fff0d5",
+        "intensity": 1.45,
+        "pos": [
+          -4,
+          9,
+          10
+        ]
+      },
+      {
+        "type": "point",
+        "color": "#ffbf75",
+        "intensity": 24,
+        "distance": 17,
+        "pos": [
+          -0.1,
+          2.5,
+          4.1
+        ]
+      }
+    ],
+    "background": "#101b31",
+    "hideNodes": [
+      "Lantern_1",
+      "Lantern_2"
+    ]
+  },
+  "exterior-rear": {
+    "pos": [
+      -0.5,
+      5.4,
+      -14.5
+    ],
+    "target": [
+      0.0,
+      3.9,
+      -0.4
+    ],
+    "fov": 48,
+    "previewGround": {
+      "width": 13.0,
+      "depth": 13.0,
+      "centerX": 0.0,
+      "centerZ": -0.2,
+      "y": -0.04,
+      "color": "#d7dce1",
+      "roughness": 0.96
+    },
+    "lights": [
+      {
+        "type": "hemi",
+        "sky": "#dceaff",
+        "ground": "#30251d",
+        "intensity": 1.0
+      },
+      {
+        "type": "dir",
+        "color": "#fff0d5",
+        "intensity": 1.45,
+        "pos": [
+          4,
+          9,
+          -9
+        ]
+      }
+    ],
+    "background": "#101b31",
+    "hideNodes": [
+      "Lantern_1",
+      "Lantern_2"
+    ]
+  },
+  "exterior-side": {
+    "pos": [
+      14.0,
+      5.8,
+      -0.2
+    ],
+    "target": [
+      0.0,
+      3.85,
+      0.1
+    ],
+    "fov": 49,
+    "previewGround": {
+      "width": 13.0,
+      "depth": 13.0,
+      "centerX": 0.0,
+      "centerZ": 0.4,
+      "y": -0.04,
+      "color": "#d7dce1",
+      "roughness": 0.96
+    },
+    "lights": [
+      {
+        "type": "hemi",
+        "sky": "#dceaff",
+        "ground": "#30251d",
+        "intensity": 1.0
+      },
+      {
+        "type": "dir",
+        "color": "#fff0d5",
+        "intensity": 1.5,
+        "pos": [
+          8,
+          10,
+          5
+        ]
+      },
+      {
+        "type": "point",
+        "color": "#ffbd70",
+        "intensity": 20,
+        "distance": 17,
+        "pos": [
+          3.5,
+          2.2,
+          1.8
+        ]
+      }
+    ],
+    "background": "#101b31",
+    "hideNodes": [
+      "Lantern_1",
+      "Lantern_2"
+    ]
+  },
+  "exterior-roof-attic": {
+    "pos": [
+      7.5,
+      11.4,
+      8.0
+    ],
+    "target": [
+      -0.7,
+      5.5,
+      0.5
+    ],
+    "fov": 48,
+    "hideNodes": [
+      "MainRoof_EastSlope",
+      "RoofSnow_East",
+      "Lantern_1",
+      "Lantern_2"
+    ],
+    "previewGround": {
+      "width": 13.0,
+      "depth": 13.0,
+      "centerX": 0.0,
+      "centerZ": 0.5,
+      "y": -0.04,
+      "color": "#d7dce1",
+      "roughness": 0.96
+    },
+    "lights": [
+      {
+        "type": "hemi",
+        "sky": "#dceaff",
+        "ground": "#30251d",
+        "intensity": 1.05
+      },
+      {
+        "type": "dir",
+        "color": "#fff0d5",
+        "intensity": 1.6,
+        "pos": [
+          6,
+          12,
+          8
+        ]
+      },
+      {
+        "type": "point",
+        "color": "#ffc477",
+        "intensity": 23,
+        "distance": 17,
+        "pos": [
+          0.0,
+          5.0,
+          0.4
+        ]
+      }
+    ],
+    "background": "#101b31"
   }
 }

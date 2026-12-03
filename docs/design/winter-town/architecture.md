@@ -141,13 +141,24 @@ wall aperture is represented.
 Small joinery, upholstery, bedding, books and lamp dimensions are proportioned
 from the same I01 visual supplement. The machine-readable copy is embedded in
 Room 2's `Metadata.supplementaryDesign`; the asset register also identifies
-SUP-11 as inferred rather than measured. These estimates do not change the
-E10-B0 opening table, wall lines, floor levels, stair or outer roof.
+SUP-11 as inferred rather than measured. **Ruling:** these furniture dimensions
+are accepted only as supplemental design estimates. They do not override the
+validated E10-B0 envelope, must not be represented as measured/verified source
+image dimensions, and do not change openings, wall lines, floor levels, stair
+or outer roof. If exterior review or later assembly reveals a collision or
+proportion mismatch, modify the furniture—not the envelope.
+
+The exterior source freeze and full opening-to-room alignment schedule are
+recorded in [`exterior-reference-audit.md`](exterior-reference-audit.md). In
+particular, Room 2 v001's `BayWindowReadingCorner` is a west-side seat without
+an aperture; neither the Room 2 GLB nor E10-B0 contains the exterior bay window
+mentioned in the exterior brief. Do not infer or cut one without a separately
+approved opening schedule.
 
 ## Supplementary design
 
-Connections the references do not show, recorded so they are reviewable as
-decisions rather than accidents:
+Supplementary elements and geometry not fully dimensioned by the available
+inputs are recorded so they remain reviewable decisions, not silent inferences:
 
 | id | Addition | Why |
 | --- | --- | --- |
@@ -156,9 +167,11 @@ decisions rather than accidents:
 | SUP-03 | dining casement 1.85 × 1.85 | I03 shows a large double casement at the table; A1 only shows a small side window |
 | SUP-04 | double-height bay over the front 2.47 m | I03 shows the loft rail looking down into the living volume |
 | SUP-05 | this ownership table | separate room GLBs cannot share one mesh without an owner rule |
+| SUP-12 | proposed exterior-only porch/finish/snow fit for v001 | local supplemental dimensions in `e10/exterior/exterior.mjs`; based on the B0 shell and qualitative references, not measured from perspective views; no wall/aperture changes; independent review pending |
 
 ## Building bounds
 
-Walls to their outer faces: `x ±4.40`, `z ±3.30`; floor to snow-capped ridge
-`y 0…7.72`. The porch, chimney cap, courtyard and fence extend beyond and belong
-to later assets.
+Walls to their outer faces: `x ±4.40`, `z ±3.30`; floor to the main snow-capped
+ridge `y 0…7.72`. The exterior v001 supplements this shell with a front porch
+and west-fireplace chimney; its measured extents are recorded in the handoff.
+Courtyard and fence geometry remain separate later assets.

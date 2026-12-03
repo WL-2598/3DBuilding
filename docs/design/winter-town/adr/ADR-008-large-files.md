@@ -31,8 +31,9 @@ grow, and a 48 MB binary in normal Git makes every clone slow forever.
 | Room 1 GLB size | 6,571,264 bytes (6.57 MB / 6.27 MiB) — **under** the 10 MB line |
 | Room 2 GLB size | 933,480 bytes (0.93 MB / 0.89 MiB) — **under** the 10 MB line |
 
-Neither room crosses the 10 MB threshold. Room 2 remains local and unpublished;
-the attribute is in place for the first asset that crosses 10 MB.
+Neither room crosses the 10 MB threshold. Room 1 and Room 2 are now included
+in the active branch PR for independent review; neither is merged or released.
+The attribute is in place for the first asset that crosses 10 MB.
 
 **Storage block for the future:** the first E10 asset over 10 MB cannot be
 committed from this sandbox in an LFS-clean way, because the LFS client and quota
@@ -53,5 +54,7 @@ $ git check-attr -a e10/assets/e10-pink-teddy-house-room-01-living-room-v001.glb
 `.gitattributes` is committed on the session branch and `git check-attr` reports
 the LFS filter. The current Room 1 artifact is below the threshold, so it remains
 a normal Git blob. E01/E02 GLBs were not migrated or rewritten; the final E02
-rebuild and E01 structure test are part of the regression run. No push was made
-for the current correction.
+rebuild and E01 structure test are part of the regression run. At the time of
+this ADR's checkpoint, no push was made for the current correction; the later
+user request explicitly authorizes a normal branch push and PR for independent
+review only.
